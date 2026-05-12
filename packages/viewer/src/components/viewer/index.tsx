@@ -8,6 +8,7 @@ import {
   RoofSystem,
   SlabSystem,
   StairSystem,
+  SteelBeamSystem,
   WallSystem,
   WindowSystem,
 } from '@pascal-app/core'
@@ -162,6 +163,7 @@ const Viewer: React.FC<ViewerProps> = ({
       <RoofSystem />
       <SlabSystem />
       <StairSystem />
+      <SteelBeamSystem />
       <WallSystem />
       <WindowSystem />
       <ZoneSystem />

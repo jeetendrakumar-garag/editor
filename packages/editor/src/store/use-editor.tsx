@@ -17,6 +17,7 @@ import {
   type StairSurfaceMaterialRole,
   type StairNode,
   type StairSegmentNode,
+  type SteelBeamNode,
   useScene,
   type WallNode,
   type WallSurfaceSide,
@@ -50,6 +51,7 @@ export type StructureTool =
   | 'roof'
   | 'column'
   | 'stair'
+  | 'steel-beam'
   | 'item'
   | 'zone'
   | 'window'
@@ -89,6 +91,11 @@ export type MovingFenceEndpoint = {
   endpoint: 'start' | 'end'
 }
 
+export type MovingBeamEndpoint = {
+  beam: SteelBeamNode
+  endpoint: 'start' | 'end'
+}
+
 export type MaterialTargetRole = WallSurfaceSide | StairSurfaceMaterialRole | RoofSurfaceMaterialRole
 
 export type SelectedMaterialTarget = {
@@ -121,6 +128,7 @@ type EditorState = {
     | RoofSegmentNode
     | StairNode
     | StairSegmentNode
+    | SteelBeamNode
     | BuildingNode
     | null
   setMovingNode: (
@@ -136,6 +144,7 @@ type EditorState = {
       | RoofSegmentNode
       | StairNode
       | StairSegmentNode
+      | SteelBeamNode
       | BuildingNode
       | null,
   ) => void
@@ -143,6 +152,8 @@ type EditorState = {
   setMovingWallEndpoint: (value: MovingWallEndpoint | null) => void
   movingFenceEndpoint: MovingFenceEndpoint | null
   setMovingFenceEndpoint: (value: MovingFenceEndpoint | null) => void
+  movingBeamEndpoint: MovingBeamEndpoint | null
+  setMovingBeamEndpoint: (value: MovingBeamEndpoint | null) => void
   curvingWall: WallNode | null
   setCurvingWall: (wall: WallNode | null) => void
   curvingFence: FenceNode | null
@@ -517,6 +528,7 @@ const useEditor = create<EditorState>()(
         | RoofSegmentNode
         | StairNode
         | StairSegmentNode
+        | SteelBeamNode
         | BuildingNode
         | null,
       setMovingNode: (node) => set({ movingNode: node }),
@@ -524,6 +536,8 @@ const useEditor = create<EditorState>()(
       setMovingWallEndpoint: (value) => set({ movingWallEndpoint: value }),
       movingFenceEndpoint: null,
       setMovingFenceEndpoint: (value) => set({ movingFenceEndpoint: value }),
+      movingBeamEndpoint: null,
+      setMovingBeamEndpoint: (value) => set({ movingBeamEndpoint: value }),
       curvingWall: null,
       setCurvingWall: (wall) => set({ curvingWall: wall }),
       curvingFence: null,

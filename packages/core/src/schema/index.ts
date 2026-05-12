@@ -47,6 +47,8 @@ export { getEffectiveRoofSurfaceMaterial, RoofNode } from './nodes/roof'
 export type { RoofSurfaceMaterialRole, RoofSurfaceMaterialSpec } from './nodes/roof'
 export { RoofSegmentNode, RoofType } from './nodes/roof-segment'
 export { ScanNode } from './nodes/scan'
+export { SteelBeamNode, SteelBeamType } from './nodes/steel-beam'
+export type { SteelBeamType as SteelBeamTypeValue } from './nodes/steel-beam'
 // Nodes
 export { SiteNode } from './nodes/site'
 export { SlabNode } from './nodes/slab'

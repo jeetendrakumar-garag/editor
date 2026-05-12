@@ -14,6 +14,7 @@ import type {
   SlabNode,
   StairNode,
   StairSegmentNode,
+  SteelBeamNode,
   WallNode,
   WindowNode,
   ZoneNode,
@@ -58,6 +59,7 @@ export type RoofEvent = NodeEvent<RoofNode>
 export type RoofSegmentEvent = NodeEvent<RoofSegmentNode>
 export type StairEvent = NodeEvent<StairNode>
 export type StairSegmentEvent = NodeEvent<StairSegmentNode>
+export type SteelBeamEvent = NodeEvent<SteelBeamNode>
 export type WindowEvent = NodeEvent<WindowNode>
 export type DoorEvent = NodeEvent<DoorNode>
 
@@ -149,6 +151,7 @@ type EditorEvents = GridEvents &
   NodeEvents<'roof-segment', RoofSegmentEvent> &
   NodeEvents<'stair', StairEvent> &
   NodeEvents<'stair-segment', StairSegmentEvent> &
+  NodeEvents<'steel-beam', SteelBeamEvent> &
   NodeEvents<'window', WindowEvent> &
   NodeEvents<'door', DoorEvent> &
   CameraControlEvents &

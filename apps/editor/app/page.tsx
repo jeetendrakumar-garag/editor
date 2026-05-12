@@ -1,6 +1,6 @@
 'use client'
 
-import { generateId, GuideNode, ScanNode, useScene } from '@pascal-app/core'
+import { generateId, GuideNode, saveAsset, ScanNode, useScene } from '@pascal-app/core'
 import {
   Editor,
   type SidebarTab,
@@ -20,7 +20,7 @@ const SIDEBAR_TABS: (SidebarTab & { component: React.ComponentType })[] = [
 
 const PROJECT_ID = 'local-editor'
 
-function handleLocalUpload(
+async function handleLocalUpload(
   _projectId: string,
   levelId: string,
   file: File,
@@ -30,7 +30,7 @@ function handleLocalUpload(
   startUpload(levelId, type, file.name)
 
   try {
-    const url = URL.createObjectURL(file)
+    const url = await saveAsset(file)
 
     if (type === 'scan') {
       const node = ScanNode.parse({

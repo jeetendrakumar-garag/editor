@@ -12,6 +12,7 @@ import {
   type SlabNode,
   StairNode,
   StairSegmentNode,
+  SteelBeamNode,
   sceneRegistry,
   useScene,
   WallNode,
@@ -25,6 +26,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { sfxEmitter } from '../../lib/sfx-bus'
 import useEditor from '../../store/use-editor'
+import { beamEndpoints } from '../tools/beam/beam-drafting'
 import { NodeActionMenu } from './node-action-menu'
 
 const ALLOWED_TYPES = [
@@ -39,6 +41,7 @@ const ALLOWED_TYPES = [
   'fence',
   'slab',
   'ceiling',
+  'steel-beam',
 ]
 const DELETE_ONLY_TYPES: string[] = []
 const HOLE_TYPES = ['slab', 'ceiling']
@@ -50,10 +53,12 @@ export function FloatingActionMenu() {
   const isFloorplanHovered = useEditor((s) => s.isFloorplanHovered)
   const movingWallEndpoint = useEditor((s) => s.movingWallEndpoint)
   const movingFenceEndpoint = useEditor((s) => s.movingFenceEndpoint)
+  const movingBeamEndpoint = useEditor((s) => s.movingBeamEndpoint)
   const curvingFence = useEditor((s) => s.curvingFence)
   const setMovingNode = useEditor((s) => s.setMovingNode)
   const setMovingWallEndpoint = useEditor((s) => s.setMovingWallEndpoint)
   const setMovingFenceEndpoint = useEditor((s) => s.setMovingFenceEndpoint)
+  const setMovingBeamEndpoint = useEditor((s) => s.setMovingBeamEndpoint)
   const setCurvingWall = useEditor((s) => s.setCurvingWall)
   const setCurvingFence = useEditor((s) => s.setCurvingFence)
   const setSelection = useViewer((s) => s.setSelection)
@@ -132,6 +137,28 @@ export function FloatingActionMenu() {
         groupRef.current.position.set(center.x, box.max.y + yOffset, center.z)
       }
 
+      if (node?.type === 'steel-beam') {
+        const beam = node as SteelBeamNode
+        const endpointYOffset = 0.35
+        const eps = beamEndpoints(beam)
+        const startWorld = new THREE.Vector3(...eps.start)
+        const endWorld = new THREE.Vector3(...eps.end)
+        if (startEndpointGroupRef.current) {
+          startEndpointGroupRef.current.position.set(
+            startWorld.x,
+            startWorld.y + endpointYOffset,
+            startWorld.z,
+          )
+        }
+        if (endEndpointGroupRef.current) {
+          endEndpointGroupRef.current.position.set(
+            endWorld.x,
+            endWorld.y + endpointYOffset,
+            endWorld.z,
+          )
+        }
+      }
+
       if (node?.type === 'wall' || node?.type === 'fence') {
         const segment = node as WallNode | FenceNode
         const endpointYOffset = 0.35
@@ -187,7 +214,8 @@ export function FloatingActionMenu() {
         node.type === 'roof' ||
         node.type === 'roof-segment' ||
         node.type === 'stair' ||
-        node.type === 'stair-segment'
+        node.type === 'stair-segment' ||
+        node.type === 'steel-beam'
       ) {
         setMovingNode(node as any)
       }
@@ -221,12 +249,14 @@ export function FloatingActionMenu() {
         setMovingWallEndpoint({ wall: node, endpoint })
       } else if (node.type === 'fence') {
         setMovingFenceEndpoint({ fence: node, endpoint })
+      } else if (node.type === 'steel-beam') {
+        setMovingBeamEndpoint({ beam: node as SteelBeamNode, endpoint })
       } else {
         return
       }
       setSelection({ selectedIds: [] })
     },
-    [node, setMovingFenceEndpoint, setMovingWallEndpoint, setSelection],
+    [node, setMovingBeamEndpoint, setMovingFenceEndpoint, setMovingWallEndpoint, setSelection],
   )
 
   const handleDuplicate = useCallback(
@@ -266,6 +296,8 @@ export function FloatingActionMenu() {
           duplicate = StairNode.parse(duplicateInfo)
         } else if (node.type === 'stair-segment') {
           duplicate = StairSegmentNode.parse(duplicateInfo)
+        } else if (node.type === 'steel-beam') {
+          duplicate = SteelBeamNode.parse(duplicateInfo)
         }
       } catch (error) {
         console.error('Failed to parse duplicate', error)
@@ -284,6 +316,13 @@ export function FloatingActionMenu() {
         } else if (duplicate.type === 'wall') {
           useScene.getState().createNode(duplicate, duplicate.parentId as AnyNodeId)
         } else if (duplicate.type === 'fence') {
+          useScene.getState().createNode(duplicate, duplicate.parentId as AnyNodeId)
+        } else if (duplicate.type === 'steel-beam') {
+          duplicate.position = [
+            duplicate.position[0] + 1,
+            duplicate.position[1],
+            duplicate.position[2] + 1,
+          ]
           useScene.getState().createNode(duplicate, duplicate.parentId as AnyNodeId)
         } else if (
           duplicate.type === 'roof' ||
@@ -358,7 +397,8 @@ export function FloatingActionMenu() {
           duplicate.type === 'door' ||
           duplicate.type === 'roof' ||
           duplicate.type === 'roof-segment' ||
-          duplicate.type === 'stair-segment'
+          duplicate.type === 'stair-segment' ||
+          duplicate.type === 'steel-beam'
         ) {
           setMovingNode(duplicate as any)
         } else if (duplicate.type === 'stair') {
@@ -429,6 +469,7 @@ export function FloatingActionMenu() {
     !(selectedId && node && isValidType && !isFloorplanHovered && mode !== 'delete') ||
     movingWallEndpoint ||
     movingFenceEndpoint ||
+    movingBeamEndpoint ||
     curvingFence
   )
     return null
@@ -511,6 +552,46 @@ export function FloatingActionMenu() {
                     ? 'Move wall end (Alt to detach)'
                     : 'Move fence end (Alt to detach)'
                 }
+                type="button"
+              >
+                <Move className="h-4 w-4" />
+              </button>
+            </Html>
+          </group>
+        </>
+      )}
+      {node?.type === 'steel-beam' && (
+        <>
+          <group ref={startEndpointGroupRef}>
+            <Html
+              center
+              style={{ pointerEvents: 'auto', touchAction: 'none' }}
+              zIndexRange={[100, 0]}
+            >
+              <button
+                aria-label="Move beam start"
+                className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background/95 text-muted-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-accent hover:text-foreground"
+                onClick={(e) => handleEndpointMove('start', e)}
+                onPointerDown={(e) => e.stopPropagation()}
+                title="Move beam start"
+                type="button"
+              >
+                <Move className="h-4 w-4" />
+              </button>
+            </Html>
+          </group>
+          <group ref={endEndpointGroupRef}>
+            <Html
+              center
+              style={{ pointerEvents: 'auto', touchAction: 'none' }}
+              zIndexRange={[100, 0]}
+            >
+              <button
+                aria-label="Move beam end"
+                className="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background/95 text-muted-foreground shadow-lg backdrop-blur-md transition-colors hover:bg-accent hover:text-foreground"
+                onClick={(e) => handleEndpointMove('end', e)}
+                onPointerDown={(e) => e.stopPropagation()}
+                title="Move beam end"
                 type="button"
               >
                 <Move className="h-4 w-4" />

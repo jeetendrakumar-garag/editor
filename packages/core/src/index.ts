@@ -15,6 +15,7 @@ export type {
   SlabEvent,
   StairEvent,
   StairSegmentEvent,
+  SteelBeamEvent,
   WallEvent,
   WindowEvent,
   ZoneEvent,
@@ -69,6 +70,23 @@ export { ItemSystem } from './systems/item/item-system'
 export { RoofSystem } from './systems/roof/roof-system'
 export { SlabSystem } from './systems/slab/slab-system'
 export { StairSystem } from './systems/stair/stair-system'
+export { SteelBeamSystem } from './systems/steel-beam/steel-beam-system'
+export {
+  parseStaadFile,
+  parseSectionDims,
+  sectionToBeamType,
+  type SectionDims,
+  type StaadBeam,
+  type StaadParseResult,
+} from './systems/steel-beam/staad-parser'
+export {
+  computeBeamWeightKg,
+  computeCrossSectionArea,
+  computeTonnageSummary,
+  STEEL_DENSITY_KG_M3,
+  type BeamTonnageRow,
+  type TonnageSummary,
+} from './systems/steel-beam/steel-tonnage'
 export {
   DEFAULT_WALL_HEIGHT,
   DEFAULT_WALL_THICKNESS,

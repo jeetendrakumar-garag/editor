@@ -15,6 +15,8 @@ import {
 } from './primitives/dropdown-menu'
 import { useSidebarStore } from './primitives/sidebar'
 import { Tooltip, TooltipContent, TooltipTrigger } from './primitives/tooltip'
+import { RfqButton } from './rfq-panel'
+import { StaadImportButton } from './staad-import-button'
 
 // ── Shared styles ───────────────────────────────────────────────────────────
 
@@ -373,6 +375,11 @@ export function ViewerToolbarLeft() {
     <>
       <CollapseSidebarButton />
       <ViewModeControl />
+      <div className={TOOLBAR_CONTAINER}>
+        <StaadImportButton />
+        <div className="my-1.5 w-px bg-border/50" />
+        <RfqButton />
+      </div>
     </>
   )
 }

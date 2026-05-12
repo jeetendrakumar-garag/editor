@@ -13,6 +13,7 @@ import { SiteNode } from './nodes/site'
 import { SlabNode } from './nodes/slab'
 import { StairNode } from './nodes/stair'
 import { StairSegmentNode } from './nodes/stair-segment'
+import { SteelBeamNode } from './nodes/steel-beam'
 import { WallNode } from './nodes/wall'
 import { WindowNode } from './nodes/window'
 import { ZoneNode } from './nodes/zone'
@@ -31,6 +32,7 @@ export const AnyNode = z.discriminatedUnion('type', [
   RoofSegmentNode,
   StairNode,
   StairSegmentNode,
+  SteelBeamNode,
   ScanNode,
   GuideNode,
   WindowNode,

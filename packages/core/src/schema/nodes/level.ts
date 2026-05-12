@@ -8,6 +8,7 @@ import { RoofNode } from './roof'
 import { ScanNode } from './scan'
 import { SlabNode } from './slab'
 import { StairNode } from './stair'
+import { SteelBeamNode } from './steel-beam'
 import { WallNode } from './wall'
 import { ZoneNode } from './zone'
 
@@ -26,6 +27,7 @@ export const LevelNode = BaseNode.extend({
         StairNode.shape.id,
         ScanNode.shape.id,
         GuideNode.shape.id,
+        SteelBeamNode.shape.id,
       ]),
     )
     .default([]),

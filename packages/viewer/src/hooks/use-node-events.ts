@@ -25,6 +25,8 @@ import {
   type StairNode,
   type StairSegmentEvent,
   type StairSegmentNode,
+  type SteelBeamEvent,
+  type SteelBeamNode,
   type WallEvent,
   type WallNode,
   type WindowEvent,
@@ -49,6 +51,7 @@ type NodeConfig = {
   'roof-segment': { node: RoofSegmentNode; event: RoofSegmentEvent }
   stair: { node: StairNode; event: StairEvent }
   'stair-segment': { node: StairSegmentNode; event: StairSegmentEvent }
+  'steel-beam': { node: SteelBeamNode; event: SteelBeamEvent }
   window: { node: WindowNode; event: WindowEvent }
   door: { node: DoorNode; event: DoorEvent }
 }

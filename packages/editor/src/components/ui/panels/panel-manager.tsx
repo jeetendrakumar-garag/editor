@@ -13,6 +13,7 @@ import { RoofSegmentPanel } from './roof-segment-panel'
 import { SlabPanel } from './slab-panel'
 import { StairPanel } from './stair-panel'
 import { StairSegmentPanel } from './stair-segment-panel'
+import { SteelBeamPanel } from './steel-beam-panel'
 import { WallPanel } from './wall-panel'
 import { WindowPanel } from './window-panel'
 
@@ -53,6 +54,8 @@ export function PanelManager() {
         return <WallPanel />
       case 'fence':
         return <FencePanel />
+      case 'steel-beam':
+        return <SteelBeamPanel />
       case 'door':
         return <DoorPanel />
       case 'window':

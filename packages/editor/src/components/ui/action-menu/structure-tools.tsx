@@ -13,10 +13,17 @@ import { ActionButton } from './action-button'
 
 export type ToolConfig = {
   id: StructureTool
-  iconSrc: string
   label: string
   catalogCategory?: CatalogCategory
-}
+} & ({ iconSrc: string; icon?: never } | { icon: React.ReactNode; iconSrc?: never })
+
+const SteelBeamIcon = () => (
+  <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className="size-full">
+    <rect x="3" y="6" width="22" height="3" rx="1" fill="currentColor" />
+    <rect x="12.5" y="9" width="3" height="10" fill="currentColor" />
+    <rect x="3" y="19" width="22" height="3" rx="1" fill="currentColor" />
+  </svg>
+)
 
 export const tools: ToolConfig[] = [
   { id: 'wall', iconSrc: '/icons/wall.png', label: 'Wall' },
@@ -29,6 +36,7 @@ export const tools: ToolConfig[] = [
   { id: 'door', iconSrc: '/icons/door.png', label: 'Door' },
   { id: 'window', iconSrc: '/icons/window.png', label: 'Window' },
   { id: 'fence', iconSrc: '/icons/fence.png', label: 'Fence' },
+  { id: 'steel-beam', icon: <SteelBeamIcon />, label: 'Steel Beam' },
   { id: 'zone', iconSrc: '/icons/zone.png', label: 'Zone' },
 ]
 
@@ -86,13 +94,17 @@ export function StructureTools() {
             size="icon"
             variant="ghost"
           >
-            <NextImage
-              alt={tool.label}
-              className="size-full object-contain"
-              height={28}
-              src={tool.iconSrc}
-              width={28}
-            />
+            {tool.iconSrc ? (
+              <NextImage
+                alt={tool.label}
+                className="size-full object-contain"
+                height={28}
+                src={tool.iconSrc}
+                width={28}
+              />
+            ) : (
+              tool.icon
+            )}
           </ActionButton>
         )
       })}

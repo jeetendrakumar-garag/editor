@@ -46,6 +46,7 @@ type SelectableNodeType =
   | 'stair-segment'
   | 'window'
   | 'door'
+  | 'steel-beam'
 
 type ModifierKeys = {
   meta: boolean
@@ -323,6 +324,7 @@ const SELECTION_STRATEGIES: Record<string, SelectionStrategy> = {
       'stair-segment',
       'window',
       'door',
+      'steel-beam',
     ],
     handleSelect: (node, nativeEvent, modifierKeys) => {
       const { selection, setSelection } = useViewer.getState()
@@ -371,7 +373,8 @@ const SELECTION_STRATEGIES: Record<string, SelectionStrategy> = {
         node.type === 'roof' ||
         node.type === 'roof-segment' ||
         node.type === 'stair' ||
-        node.type === 'stair-segment'
+        node.type === 'stair-segment' ||
+        node.type === 'steel-beam'
       )
         return true
       if (node.type === 'item') {
@@ -435,7 +438,8 @@ const getSelectionTarget = (node: AnyNode): SelectionTarget | null => {
     node.type === 'stair' ||
     node.type === 'stair-segment' ||
     node.type === 'window' ||
-    node.type === 'door'
+    node.type === 'door' ||
+    node.type === 'steel-beam'
   ) {
     return {
       phase: 'structure',
@@ -622,6 +626,7 @@ export const SelectionManager = () => {
       'stair-segment',
       'window',
       'door',
+      'steel-beam',
     ]
     allTypes.forEach((type) => {
       emitter.on(`${type}:click` as any, onClick as any)
@@ -714,7 +719,8 @@ export const SelectionManager = () => {
         node.type === 'stair' ||
         node.type === 'stair-segment' ||
         node.type === 'window' ||
-        node.type === 'door'
+        node.type === 'door' ||
+        node.type === 'steel-beam'
       ) {
         targetPhase = 'structure'
         if (node.type === 'roof-segment' && currentPhase === 'structure') {
@@ -769,6 +775,7 @@ export const SelectionManager = () => {
       'door',
       'zone',
       'site',
+      'steel-beam',
     ]
     allTypes.forEach((type) => {
       emitter.on(`${type}:enter` as any, onEnter as any)
@@ -839,6 +846,7 @@ export const SelectionManager = () => {
       'window',
       'door',
       'zone',
+      'steel-beam',
     ] as const
 
     for (const type of allTypes) {
